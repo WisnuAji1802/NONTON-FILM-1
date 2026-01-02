@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Allow spesifik IP -->
+        <domain includeSubdomains="false">192.168.100.106</domain>
+        
+        <!-- Atau allow seluruh subnet lokal (lebih fleksibel, tapi kurang aman) -->
+        <!-- <domain includeSubdomains="true">192.168.100.0</domain> -->
+        
+        <!-- Allow localhost untuk dev -->
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+    
+    <!-- Blokir cleartext ke domain lain (default aman) -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
