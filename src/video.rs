@@ -22,9 +22,9 @@ fn generate_id(val: &str) -> String {
 }
 
 fn ensure_thumbnail(video_path: &Path, cache_dir: &Path, video_id: &str) {
-    let thumb_paath = cache_dir.join(format!("{}.jpg", video_id));
+    let thumb_path = cache_dir.join(format!("{}.jpg", video_id));
 
-    if !thumb_paath.exists() {
+    if !thumb_path.exists() {
         println!("Generating thumbnail for: {:?}", video_path.file_name());
 
         let _ = Command::new("ffmpeg")
@@ -32,7 +32,7 @@ fn ensure_thumbnail(video_path: &Path, cache_dir: &Path, video_id: &str) {
             .arg("-ss").arg("00:01:00.000") // ambil img di menit pertama
             .arg("-vframes").arg("1") // ambil 1 frame
             .arg("-vf").arg("scale=480:-1") // resize lebar ke 480px
-            .arg(&thumb_paath)
+            .arg(&thumb_path)
             .output();
     }
 }
