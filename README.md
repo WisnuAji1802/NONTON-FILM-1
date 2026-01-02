@@ -8,9 +8,11 @@ cargo build --release
 ```
 
 # Endpoint
-## /api/videos -> List all videos
-## /api/thumb/<id> -> Thumbnail image
-## /stream/video/<category>/<file..> -> Stream video
+```
+/api/videos -> List all videos
+/api/thumb/<id> -> Thumbnail image
+/stream/video/<category>/<file..> -> Stream video
+```
 
-### Note:
+# Note:
 - untuk run as service gunakan full path di Config.toml
