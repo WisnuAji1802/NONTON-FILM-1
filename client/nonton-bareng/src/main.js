@@ -12,6 +12,9 @@ const player = document.getElementById('main-player');
 const modalTitle = document.getElementById('modal-title');
 const modalCategory = document.getElementById('modal-category');
 
+const iconMaximize = document.getElementById('icon-maximize');
+const iconMinimize = document.getElementById('icon-minimize');
+
 let allVideos = [];
 let currentCategory = 'Semua';
 let currentSearchQuery = '';
@@ -110,6 +113,18 @@ function renderGrid(videos) {
     }).join('');
 }
 
+
+// function closeModal() {
+//     player.pause();
+//     player.currentTime = 0;
+//     player.src = ""; // Stop buffering
+//     player.load();   // Release resource
+//
+//     modal.classList.remove('active');
+//     setTimeout(() => {
+//     }, 300);
+// }
+
 async function playVideo(title, category, url) {
     modalTitle.innerText = title;
     modalCategory.innerText = category;
@@ -118,18 +133,72 @@ async function playVideo(title, category, url) {
     modal.classList.add('active');
 
     player.src = url;
-    player.play();
+    
+    try {
+        await player.play();
+    } catch (err) {
+        console.error("Gagal memutar video:", err);
+    }
+}
+
+function toggleFullscreen() {
+    const isFull = modal.classList.contains('is-fullscreen');
+
+    if (!isFull) {
+        modal.classList.add('is-fullscreen');
+        
+        iconMaximize.classList.add('hidden');
+        iconMinimize.classList.remove('hidden');
+
+        // Coba Rotate Layar ke Landscape (Android Chrome/WebView support)
+        if (screen.orientation && screen.orientation.lock) {
+            screen.orientation.lock('landscape').catch(e => console.log('Rotation lock blocked/not supported'));
+        }
+        
+        // Opsional: Masuk Native Fullscreen untuk container (biar status bar HP hilang)
+        if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(e => {});
+        }
+
+    } else {
+        modal.classList.remove('is-fullscreen');
+        
+        iconMaximize.classList.remove('hidden');
+        iconMinimize.classList.add('hidden');
+
+        // Unlock Rotation (kembali ke auto/portrait)
+        if (screen.orientation && screen.orientation.unlock) {
+            screen.orientation.unlock();
+        }
+
+        // Keluar Native Fullscreen
+        if (document.exitFullscreen && document.fullscreenElement) {
+            document.exitFullscreen().catch(e => {});
+        }
+    }
 }
 
 function closeModal() {
     player.pause();
-    player.currentTime = 0;
-    player.src = ""; // Stop buffering
-    player.load();   // Release resource
+    player.removeAttribute('src'); 
+    player.load();
 
+    // Reset Fullscreen State
+    modal.classList.remove('is-fullscreen');
     modal.classList.remove('active');
-    setTimeout(() => {
-    }, 300);
+    
+    // Reset Icon
+    iconMaximize.classList.remove('hidden');
+    iconMinimize.classList.add('hidden');
+
+    // Reset Orientasi
+    if (screen.orientation && screen.orientation.unlock) {
+        screen.orientation.unlock();
+    }
+    
+    if (document.fullscreenElement) {
+        document.exitFullscreen().catch(e => {});
+    }
 }
 
 // Tutup modal

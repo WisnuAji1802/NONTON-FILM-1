@@ -49,25 +49,47 @@
             </div>
     </main>
 
+    <!-- <div id="video-modal" class="modal-overlay"> -->
+    <!--     <div class="modal-content"> -->
+    <!--         <div class="modal-header"> -->
+    <!--             <div> -->
+    <!--                 <h3 id="modal-title" class="modal-title-text">Judul</h3> -->
+    <!--                 <small id="modal-category" style="color:#888;">Kategori</small> -->
+    <!--             </div> -->
+    <!--             <button onclick="closeModal()" class="btn-close"> -->
+    <!--                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> -->
+    <!--             </button> -->
+    <!--         </div> -->
+    <!--          -->
+    <!--         <div class="video-wrapper"> -->
+    <!--             <video id="main-player" controls> -->
+    <!--                 <source src="" type="video/mp4"> -->
+    <!--             </video> -->
+    <!--         </div> -->
+    <!--     </div> -->
+    <!-- </div> -->
     <div id="video-modal" class="modal-overlay">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div>
-                    <h3 id="modal-title" class="modal-title-text">Judul</h3>
-                    <small id="modal-category" style="color:#888;">Kategori</small>
-                </div>
-                <button onclick="closeModal()" class="btn-close">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                </button>
+    <div class="modal-content flex-column">
+        
+        <div class="video-wrapper">
+            <video id="main-player" controls>
+                <source src="" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="modal-footer">
+            <div class="footer-info">
+                <h3 id="modal-title" class="modal-title-text">Judul Film</h3>
+                <small id="modal-category" style="color:#888;">Kategori</small>
             </div>
             
-            <div class="video-wrapper">
-                <video id="main-player" controls>
-                    <source src="" type="video/mp4">
-                </video>
-            </div>
+            <button onclick="toggleFullscreen()" class="btn-fullscreen">
+                <svg id="icon-maximize" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+                <svg id="icon-minimize" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>
+            </button>
         </div>
     </div>
+</div>
 
     <script src="/main.js" defer></script>
 </body>

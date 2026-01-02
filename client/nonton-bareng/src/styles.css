@@ -242,17 +242,95 @@ main {
     background: #18181b; border-radius: 12px; overflow: hidden;
 }
 
-.modal-header {
-    padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
+.modal-content.flex-column {
+    display: flex;
+    flex-direction: column;
+    /* Max height agar tidak overflow layar saat mode normal */
+    max-height: 90vh; 
 }
+
 .modal-title-text { font-size: 1rem; color: white; margin: 0; }
 .btn-close { background: none; border: none; color: #aaa; padding: 4px; }
 
 .video-wrapper {
-    width: 100%; aspect-ratio: 16/9; background: black;
+    width: 100%;
+    background: black;
+    flex-grow: 1; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Aspect ratio default */
+    aspect-ratio: 16/9;
 }
-#main-player { width: 100%; height: 100%; }
+
+#main-player { width: 100%; height: 100%; object-fit: contain; outline: none; }
+
+.modal-footer {
+    padding: 12px 16px;
+    background: #18181b;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.footer-info {
+    flex: 1;
+}
+
+.modal-title-text {
+    font-size: 1rem;
+    color: white;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Tombol Fullscreen */
+.btn-fullscreen {
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-fullscreen:active {
+    background: var(--primary);
+}
+
+.modal-overlay.is-fullscreen {
+    padding: 0 !important;
+    background: black !important;
+}
+
+.modal-overlay.is-fullscreen .modal-content {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    
+    /* Layout fullscreen */
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-overlay.is-fullscreen .video-wrapper {
+    aspect-ratio: unset !important; /* Hapus rasio fix */
+    height: 100%; /* Ambil tinggi penuh sisa */
+}
+
+.modal-overlay.is-fullscreen #main-player {
+    width: 100%;
+    height: 100%;
+}
+
 
 /* Utilities */
 .hidden { display: none !important; }
