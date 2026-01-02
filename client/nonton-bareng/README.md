@@ -1,5 +1,5 @@
 # Setup
-## Seting IP serve
+## Seting IP server
 **src/main.js**
 
 ```js
