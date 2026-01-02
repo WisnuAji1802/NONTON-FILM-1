@@ -1,0 +1,26 @@
+# read more https://github.com/void-linux/void-packages/blob/master/Manual.md
+
+pkgname=nonton-bareng
+version=0.1.0
+revision=1
+build_style=cargo
+depends="ffmpeg"
+short_desc="Simple server untuk streaming video local menggunakan frameworks Rocket"
+license="MIT"
+homepage="https://gitlab.com/nesstero/nonton-bareng"
+distfiles="${homepage}/-/archive/${version}/${pkgname}-${version}.tar.gz"
+checksum=""
+
+conf_files="/etc/nonton-bareng/Config.toml /etc/nonton-bareng/Rocket.toml"
+
+post_install() {
+
+	vlicense LICENSE
+
+	vmkdir etc/nonton-bareng
+
+	vinstall Config.toml 644 etc/nonton-bareng/
+	vinstall Rocket.toml 644 etc/nonton-bareng/
+
+	vsv nonton-bareng
+}

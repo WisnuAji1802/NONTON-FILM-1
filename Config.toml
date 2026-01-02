@@ -1,2 +1,4 @@
+# use full path for run as service
+
 video_path = "~/Videos"
 thumbnail_cache = "~/Videos/thumbnails"

@@ -99,7 +99,7 @@ function renderGrid(videos) {
                  alt="${displayTitle}" 
                  class="card-thumb"
                  loading="lazy"
-                 onerror="this.src='https://via.placeholder.com/320x180?text=No+Preview'">
+                 onerror="this.src='./assets/nonton-bareng.svg'">
             
             <div class="card-content">
                 <h3 class="card-title">${displayTitle}</h3>
