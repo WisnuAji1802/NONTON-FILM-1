@@ -310,15 +310,26 @@ main {
 }
 
 .modal-overlay.is-fullscreen .modal-content {
-    width: 100vw !important;
-    height: 100vh !important;
+    /* width: 100vw !important; */
+    /* height: 100vh !important; */
+    width: 100vh !important;  /* Lebar jadi tinggi layar */
+    height: 100vw !important; /* Tinggi jadi lebar layar */
     max-width: none !important;
     max-height: none !important;
+
+    transform: rotate(90deg);
+    transform-origin: center;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%; /* Menengahkan setelah rotasi */
+
     border-radius: 0 !important;
     
     /* Layout fullscreen */
-    display: flex;
-    flex-direction: column;
+    /* display: flex; */
+    /* flex-direction: column; */
 }
 
 .modal-overlay.is-fullscreen .video-wrapper {
@@ -331,6 +342,9 @@ main {
     height: 100%;
 }
 
+.is-fullscreen .modal-footer {
+    display: none !important;
+}
 
 /* Sembunyikan tombol fullscreen secara default (Desktop) */
 .btn-fullscreen {

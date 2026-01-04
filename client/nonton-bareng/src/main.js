@@ -143,40 +143,35 @@ async function playVideo(title, category, url) {
 
 function toggleFooter() {
     const wrapper = document.getElementById('modal-content-wrapper');
-    wrapper.classList.toggle('footer-hidden');
+    
+    // Jika sedang fullscreen , kembalikan ke mode normal terlebih dulu
+    if (modal.classList.contains('is-fullscreen')) {
+        toggleFullscreen();
+    } else {
+        // Jika mode normal, cukup sembunyikan/tampilkan footer saja
+        wrapper.classList.toggle('footer-hidden');
+    }
 }
 
 function toggleFullscreen() {
     const isFull = modal.classList.contains('is-fullscreen');
+    const wrapper = document.getElementById('modal-content-wrapper');
 
     if (!isFull) {
         modal.classList.add('is-fullscreen');
-        
+        wrapper.classList.add('footer-hidden'); // Otomatis sembunyikan footer
         iconMaximize.classList.add('hidden');
         iconMinimize.classList.remove('hidden');
-
-        // Coba Rotate Layar ke Landscape (Android Chrome/WebView support)
-        if (screen.orientation && screen.orientation.lock) {
-            screen.orientation.lock('landscape').catch(e => console.log('Rotation lock blocked/not supported'));
-        }
         
-        // Opsional: Masuk Native Fullscreen untuk container (biar status bar HP hilang)
         if (document.documentElement.requestFullscreen) {
             document.documentElement.requestFullscreen().catch(e => {});
         }
-
     } else {
         modal.classList.remove('is-fullscreen');
-        
+        wrapper.classList.remove('footer-hidden'); // Pastikan footer muncul lagi
         iconMaximize.classList.remove('hidden');
         iconMinimize.classList.add('hidden');
 
-        // Unlock Rotation (kembali ke auto/portrait)
-        if (screen.orientation && screen.orientation.unlock) {
-            screen.orientation.unlock();
-        }
-
-        // Keluar Native Fullscreen
         if (document.exitFullscreen && document.fullscreenElement) {
             document.exitFullscreen().catch(e => {});
         }
@@ -197,10 +192,6 @@ function closeModal() {
     iconMaximize.classList.remove('hidden');
     iconMinimize.classList.add('hidden');
 
-    // Reset Orientasi
-    if (screen.orientation && screen.orientation.unlock) {
-        screen.orientation.unlock();
-    }
     
     if (document.fullscreenElement) {
         document.exitFullscreen().catch(e => {});
