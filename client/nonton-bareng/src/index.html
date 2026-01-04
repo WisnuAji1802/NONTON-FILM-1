@@ -69,9 +69,13 @@
     <!--     </div> -->
     <!-- </div> -->
     <div id="video-modal" class="modal-overlay">
-    <div class="modal-content flex-column">
+    <div class="modal-content flex-column" id="modal-content-wrapper">
         
         <div class="video-wrapper">
+            <button onclick="toggleFooter()" class="btn-toggle-footer" id="footer-toggler">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
+            </button>
+
             <video id="main-player" controls>
                 <source src="" type="video/mp4">
             </video>

@@ -332,6 +332,48 @@ main {
 }
 
 
+/* Sembunyikan tombol fullscreen secara default (Desktop) */
+.btn-fullscreen {
+    display: none !important;
+}
+
+/* Tampilkan hanya di Mobile */
+@media (max-width: 767px) {
+    .btn-fullscreen {
+        display: flex !important;
+    }
+}
+
+/* Hide/Show Footer */
+.btn-toggle-footer {
+    position: absolute;
+    right: 16px;
+    bottom: 80px; /* Di atas footer */
+    z-index: 210;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-glass);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    transition: transform 0.3s ease;
+}
+
+.footer-hidden .modal-footer {
+    display: none;
+}
+
+.footer-hidden .btn-toggle-footer {
+    bottom: 20px;
+    transform: rotate(180deg); /* Putar panah saat hidden */
+}
+
+
 /* Utilities */
 .hidden { display: none !important; }
 .spinner {

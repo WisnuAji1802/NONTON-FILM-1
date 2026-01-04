@@ -141,6 +141,11 @@ async function playVideo(title, category, url) {
     }
 }
 
+function toggleFooter() {
+    const wrapper = document.getElementById('modal-content-wrapper');
+    wrapper.classList.toggle('footer-hidden');
+}
+
 function toggleFullscreen() {
     const isFull = modal.classList.contains('is-fullscreen');
 
@@ -179,6 +184,7 @@ function toggleFullscreen() {
 }
 
 function closeModal() {
+    document.getElementById('modal-content-wrapper').classList.remove('footer-hidden');
     player.pause();
     player.removeAttribute('src'); 
     player.load();
