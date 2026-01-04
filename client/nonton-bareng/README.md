@@ -15,3 +15,18 @@ const API_BASE = 'http://192.168.100.106:8000';
 ```
 <domain includeSubdomains="false">192.168.100.106</domain>
 ```
+
+# Build
+```sh
+cargo install tauri-cli
+```
+
+## Desktop
+```sh
+cargo tauri build --no-bundle
+```
+
+## Android
+```sh
+cargo tauri android build --apk
+```

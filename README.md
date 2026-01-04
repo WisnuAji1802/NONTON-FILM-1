@@ -1,11 +1,14 @@
 # Nonton Bareng
 
-Simple server untuk streaming video local menggunakan frameworks [Rocket](https://rocket.rs/)
+Simple server for local streaming videos
 
 # Build
 ```sh
 cargo build --release
 ```
+
+# Configuration
+For Configuration can read more [Rocket.toml](https://rocket.rs/guide/v0.5/configuration/#rocket-toml)
 
 # Endpoint
 ```
@@ -15,4 +18,4 @@ cargo build --release
 ```
 
 # Note:
-- untuk run as service gunakan full path di Config.toml
+- for run as service use full path in Config.toml
