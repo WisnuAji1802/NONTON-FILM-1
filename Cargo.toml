@@ -12,3 +12,10 @@ serde_json = "1.0"
 toml = "0.9"
 walkdir = "2.5"
 anyhow = "1.0"
+
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+codegen-units = 1
+panic = "abort"

@@ -31,7 +31,7 @@ fn ensure_thumbnail(video_path: &Path, cache_dir: &Path, video_id: &str) {
             .arg("-i").arg(video_path)
             .arg("-ss").arg("00:01:00.000") // ambil img di menit pertama
             .arg("-vframes").arg("1") // ambil 1 frame
-            .arg("-vf").arg("scale=480:-1") // resize lebar ke 480px
+            .arg("-vf").arg("scale=360:-1") // resize lebar ke 360px
             .arg(&thumb_path)
             .output();
     }
