@@ -1,0 +1,16 @@
+# read more https://github.com/void-linux/void-packages/blob/master/Manual.md
+
+pkgname=nobar
+version=0.1.1
+revision=1
+build_style=cargo
+depends="ffmpeg"
+short_desc="Simple server for local streaming videos"
+license="MIT"
+homepage="https://gitlab.com/nesstero/nonton-bareng"
+distfiles="${homepage}/-/archive/${version}/nonton-bareng-${version}.tar.gz"
+checksum=""
+
+post_install() {
+	vlicense LICENSE
+}
