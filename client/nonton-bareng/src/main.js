@@ -1,3 +1,4 @@
+const { invoke } = window.__TAURI__.core;
 let API_BASE = localStorage.getItem('api_ip') || 'http://192.168.1.2:8000';
 
 // Elements
@@ -33,6 +34,15 @@ function saveSettings() {
     if (val) {
         localStorage.setItem('api_ip', val.trim());
         window.location.reload();
+    }
+}
+
+async function isMobile() {
+    try {
+        const platform = await window.__TAURI__.device.getPlatform();
+        return platform === 'android' || platform === 'ios';
+    } catch (e) {
+        return false;
     }
 }
 
@@ -107,7 +117,9 @@ function setupCategoryFilter(videos) {
     }).join('');
 }
 
-function renderGrid(videos) {
+async function renderGrid(videos) {
+    const mobileStatus = await isMobile();
+
     if (videos.length === 0) {
         gridContainer.innerHTML = `
             <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">
@@ -120,6 +132,11 @@ function renderGrid(videos) {
         const thumbUrl = `${API_BASE}${video.thumbnail_url}`; 
         const streamUrl = `${API_BASE}/stream/video/${video.category}/${video.filename}`;
         const displayTitle = toTitleCase(video.title);
+        const mpvButton = !mobileStatus ? `
+            <button class="btn-mpv" onclick="runMpv(event, '${streamUrl}')">
+                Play with MPV
+            </button>
+        ` : '';
 
         return `
         <div class="video-card" onclick="playVideo('${displayTitle}', '${video.category}', '${streamUrl}')">
@@ -131,13 +148,25 @@ function renderGrid(videos) {
             
             <div class="card-content">
                 <h3 class="card-title">${displayTitle}</h3>
-                <span class="card-tag">${video.category}</span>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 8px;">
+                    <span class="card-tag">${video.category}</span>
+                    ${mpvButton}
+                </div>
             </div>
         </div>
         `;
     }).join('');
 }
 
+async function runMpv(event, url) {
+    event.stopPropagation(); 
+    try {
+        console.log("Play with MPV:", url);
+        await invoke('play_with_mpv', { video: url });
+    } catch (err) {
+        alert("Failed to play with MPV.\nError: " + err);
+    }
+}
 
 async function playVideo(title, category, url) {
     modalTitle.innerText = title;

@@ -389,6 +389,31 @@ main {
     .is-fullscreen .modal-footer { display: none !important; }
 }
 
+.btn-mpv {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    background: rgba(234, 157, 52, 0.15);
+    border: 1px solid var(--primary);
+    border-radius: 6px;
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-mpv:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-mpv svg {
+    fill: currentColor;
+}
+
+
 /* Footer Toggle Utility */
 .btn-toggle-footer {
     position: absolute;
