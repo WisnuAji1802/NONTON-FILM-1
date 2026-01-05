@@ -3,13 +3,13 @@
 use std::process::Command;
 
 #[tauri::command]
-fn play_with_mpv(video: String) -> Result<bool, String> {
-    let mpv = Command::new("mpv")
+fn play_with_mpv(video: String) -> Result<(), String> {
+    Command::new("mpv")
         .arg(video)
-        .status()
+        .spawn()
         .map_err(|e| e.to_string())?;
 
-    Ok(mpv.success())
+    Ok(())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
