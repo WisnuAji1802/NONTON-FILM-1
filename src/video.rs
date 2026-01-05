@@ -69,9 +69,13 @@ fn is_video_file(path: &Path) -> bool {
 pub fn scan_videos(config: &AppConfig) -> Vec<Video> {
     let mut videos = Vec::new();
     let root_path = resolv_path(&config.video_path);
-    let cache_path = PathBuf::from(&config.thumbnail_cache);
-
-    let _ = fs::create_dir(&cache_path);
+    let cache_path = resolv_path(&config.thumbnail_cache);
+    
+    if let Err(e) = fs::create_dir_all(&cache_path) {
+        println!("Failed to create cache thumb dir: {}", e);
+        return videos;
+    }
+    // let _ = fs::create_dir(&cache_path);
 
     if let Ok(entires) = fs::read_dir(&root_path) {
         for entry in entires.flatten() {

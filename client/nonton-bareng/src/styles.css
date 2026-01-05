@@ -5,7 +5,7 @@
     --text-white: #fffffe;
     --text-muted: #94a1b2;
     --border-glass: rgba(255, 255, 255, 0.08);
-    --glass-bg: rgba(15, 14, 23, 0.95); 
+    --glass-bg: rgba(15, 14, 23, 0.95);
 }
 
 * {
@@ -19,7 +19,13 @@ body {
     background-color: var(--bg-main);
     color: var(--text-white);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden; 
+    overflow-x: hidden;
+}
+
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: calc(120px + env(safe-area-inset-top)) 16px 80px;
 }
 
 /* Navbar */
@@ -28,19 +34,12 @@ body {
     top: 0;
     width: 100%;
     z-index: 100;
-    
-    /* Padding atas memperhitungkan Poni HP (Safe Area) */
-    padding-top: calc(12px + env(safe-area-inset-top)); 
-    padding-bottom: 12px;
-    padding-left: 16px;
-    padding-right: 16px;
-    
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap; 
-    gap: 12px; /* Jarak antar elemen saat wrap */
-    
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
     border-bottom: 1px solid var(--border-glass);
     transition: all 0.3s ease;
 }
@@ -51,52 +50,52 @@ body {
     -webkit-backdrop-filter: blur(16px);
 }
 
-/* Logo */
 .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    flex-grow: 1; /* Di HP dia akan makan space kiri */
+    flex-grow: 1;
 }
 
 .brand-icon {
     width: 32px;
     height: 32px;
-    background: linear-gradient(135deg, var(--primary), #e53e3e);
-    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: linear-gradient(135deg, var(--primary), #e53e3e);
+    border-radius: 8px;
     color: white;
 }
+
 .brand-icon svg { width: 18px; height: 18px; }
 
 .brand-title {
     font-size: 1.1rem;
     font-weight: 700;
 }
-.text-primary { color: var(--primary); }
 
-/* Search Container */
 .search-container {
     position: relative;
-    width: 250px; /* Default Desktop */
+    width: 250px;
 }
 
 .search-input {
     width: 100%;
-    background: rgba(255,255,255,0.08);
+    padding: 8px 16px 8px 38px;
+    background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--border-glass);
     border-radius: 50px;
-    padding: 8px 16px 8px 38px;
     color: white;
     font-size: 0.85rem;
     outline: none;
 }
+
 .search-input:focus {
     border-color: var(--primary);
-    background: rgba(255,255,255,0.12);
+    background: rgba(255, 255, 255, 0.12);
 }
+
 .search-icon {
     position: absolute;
     left: 12px;
@@ -106,32 +105,12 @@ body {
     color: var(--text-muted);
 }
 
-/* Main */
-main {
-    padding-top: calc(120px + env(safe-area-inset-top));
-    padding-left: 16px;
-    padding-right: 16px;
-    padding-bottom: 80px;
-    max-width: 1400px;
-    margin: 0 auto;
-}
-
-/* Desktop */
-@media (min-width: 768px) {
-    main {
-        /* Di desktop navbar cuma 1 baris, jadi padding lebih kecil */
-        padding-top: calc(80px + env(safe-area-inset-top));
-        padding-left: 32px;
-        padding-right: 32px;
-    }
-    .brand { flex-grow: 0; }
-}
-
 /* Category */
 .category-wrapper {
     position: relative;
     margin-bottom: 1.5rem;
 }
+
 .category-scroll {
     display: flex;
     gap: 8px;
@@ -139,19 +118,21 @@ main {
     padding-bottom: 4px;
     scrollbar-width: none;
 }
+
 .category-scroll::-webkit-scrollbar { display: none; }
 
 .chip {
     padding: 6px 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
     border-radius: 20px;
+    color: var(--text-muted);
     font-size: 0.8rem;
     font-weight: 500;
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border-glass);
-    color: var(--text-muted);
     white-space: nowrap;
     cursor: pointer;
 }
+
 .chip.active {
     background: var(--primary);
     color: white;
@@ -172,13 +153,16 @@ main {
     cursor: pointer;
     border: 1px solid transparent;
 }
+
 .card-thumb {
     width: 100%;
     aspect-ratio: 16/9;
     object-fit: cover;
     background: #000;
 }
+
 .card-content { padding: 12px; }
+
 .card-title {
     font-size: 0.9rem;
     font-weight: 600;
@@ -190,209 +174,243 @@ main {
     overflow: hidden;
 }
 
-/* Mobile */
-@media (max-width: 767px) {
-    /* Search Bar pindah ke baris kedua, full width */
-    .search-container {
-        width: 100%;     /* Full lebar */
-        order: 3;        /* Urutan ke-3 (bawah) */
-        margin-top: 4px; /* Jarak dikit dari logo */
-    }
-
-    /* Ubah tampilan Grid Video jadi List Horizontal */
-    #video-grid {
-        grid-template-columns: 1fr; /* 1 kolom ke bawah */
-        gap: 12px;
-    }
-
-    .video-card {
-        display: flex;      /* Layout menyamping */
-        height: 90px;       /* Tinggi fix */
-        align-items: center;
-    }
-
-    .card-thumb {
-        width: 140px;       /* Lebar gambar fix */
-        height: 100%;
-        border-radius: 0;   /* Kotak saja biar rapi */
-    }
-
-    .card-content {
-        padding: 8px 12px;
-        flex: 1;
-    }
-    
-    .card-title {
-        font-size: 0.85rem;
-    }
-}
-
-/* Modal */
+/* Modal dan Player */
 .modal-overlay {
-    position: fixed; inset: 0; z-index: 200;
-    background: rgba(0,0,0,0.95);
-    display: flex; align-items: center; justify-content: center;
-    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(0, 0, 0, 0.95);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 10px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
 }
+
 .modal-overlay.active { opacity: 1; pointer-events: auto; }
 
 .modal-content {
-    width: 100%; max-width: 800px;
-    background: #18181b; border-radius: 12px; overflow: hidden;
+    width: 100%;
+    max-width: 800px;
+    background: #18181b;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .modal-content.flex-column {
     display: flex;
     flex-direction: column;
-    /* Max height agar tidak overflow layar saat mode normal */
-    max-height: 90vh; 
+    max-height: 90vh;
 }
-
-.modal-title-text { font-size: 1rem; color: white; margin: 0; }
-.btn-close { background: none; border: none; color: #aaa; padding: 4px; }
 
 .video-wrapper {
     width: 100%;
+    aspect-ratio: 16/9;
     background: black;
-    flex-grow: 1; 
+    flex-grow: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Aspect ratio default */
-    aspect-ratio: 16/9;
 }
 
-#main-player { width: 100%; height: 100%; object-fit: contain; outline: none; }
+#main-player {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    outline: none;
+}
 
 .modal-footer {
     padding: 12px 16px;
     background: #18181b;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
 }
 
-.footer-info {
-    flex: 1;
-}
-
 .modal-title-text {
+    flex: 1;
     font-size: 1rem;
     color: white;
     margin: 0;
     line-height: 1.2;
 }
 
-/* Tombol Fullscreen */
-.btn-fullscreen {
-    background: rgba(255,255,255,0.1);
-    border: none;
-    color: white;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
+.btn-close { background: none; border: none; color: #aaa; padding: 4px; }
+
+/* Error dan Status Msg */
+.status-msg {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 300px;
+    text-align: center;
+}
+
+.error-card {
+    width: 90%;
+    max-width: 400px;
+    padding: 32px;
+    background: var(--bg-card);
+    border-radius: 16px;
+    border: 1px solid rgba(234, 157, 52, 0.2);
+}
+
+.error-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
-    transition: background 0.2s;
+    background: rgba(234, 157, 52, 0.1);
+    color: var(--primary);
+    border-radius: 50%;
 }
-.btn-fullscreen:active {
+
+.error-icon svg { width: 32px; height: 32px; }
+
+.btn-retry {
+    padding: 10px 24px;
     background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
 }
 
-.modal-overlay.is-fullscreen {
-    padding: 0 !important;
-    background: black !important;
+.btn-retry:active { transform: scale(0.95); }
+
+/* Utilities */
+.text-primary { color: var(--primary); }
+.hidden { display: none !important; }
+
+.spinner {
+    width: 30px;
+    height: 30px;
+    margin: 0 auto 10px;
+    border: 3px solid rgba(255, 255, 255, 0.2);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 1s infinite linear;
 }
 
-.modal-overlay.is-fullscreen .modal-content {
-    /* width: 100vw !important; */
-    /* height: 100vh !important; */
-    width: 100vh !important;  /* Lebar jadi tinggi layar */
-    height: 100vw !important; /* Tinggi jadi lebar layar */
-    max-width: none !important;
-    max-height: none !important;
+@keyframes spin { to { transform: rotate(360deg); } }
 
-    transform: rotate(90deg);
-    transform-origin: center;
-
-    position: fixed;
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%; /* Menengahkan setelah rotasi */
-
-    border-radius: 0 !important;
-    
-    /* Layout fullscreen */
-    /* display: flex; */
-    /* flex-direction: column; */
+/* Media */
+/* Desktop & Tablet */
+@media (min-width: 768px) {
+    main {
+        padding-top: calc(80px + env(safe-area-inset-top));
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+    .brand { flex-grow: 0; }
+    .btn-fullscreen { display: none !important; }
 }
 
-.modal-overlay.is-fullscreen .video-wrapper {
-    aspect-ratio: unset !important; /* Hapus rasio fix */
-    height: 100%; /* Ambil tinggi penuh sisa */
-}
-
-.modal-overlay.is-fullscreen #main-player {
-    width: 100%;
-    height: 100%;
-}
-
-.is-fullscreen .modal-footer {
-    display: none !important;
-}
-
-/* Sembunyikan tombol fullscreen secara default (Desktop) */
-.btn-fullscreen {
-    display: none !important;
-}
-
-/* Tampilkan hanya di Mobile */
+/* Mobile */
 @media (max-width: 767px) {
+    /* Mobile Navbar Adjustments */
+    .search-container {
+        width: 100%;
+        order: 3;
+        margin-top: 4px;
+    }
+
+    /* Video List Style for Mobile */
+    #video-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .video-card {
+        display: flex;
+        height: 90px;
+        align-items: center;
+    }
+
+    .card-thumb {
+        width: 140px;
+        height: 100%;
+        border-radius: 0;
+    }
+
+    .card-content {
+        padding: 8px 12px;
+        flex: 1;
+    }
+
+    .card-title { font-size: 0.85rem; }
+
+    /* Fullscreen Mobile Logic */
     .btn-fullscreen {
         display: flex !important;
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
     }
+
+    .modal-overlay.is-fullscreen {
+        padding: 0 !important;
+        background: black !important;
+    }
+
+    .modal-overlay.is-fullscreen .modal-content {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        width: 100vh !important;
+        height: 100vw !important;
+        max-width: none !important;
+        max-height: none !important;
+        transform: translate(-50%, -50%) rotate(90deg);
+        border-radius: 0 !important;
+    }
+
+    .modal-overlay.is-fullscreen .video-wrapper {
+        aspect-ratio: unset !important;
+        height: 100%;
+    }
+
+    .is-fullscreen .modal-footer { display: none !important; }
 }
 
-/* Hide/Show Footer */
+/* Footer Toggle Utility */
 .btn-toggle-footer {
     position: absolute;
     right: 16px;
-    bottom: 80px; /* Di atas footer */
+    bottom: 80px;
     z-index: 210;
-    background: rgba(0, 0, 0, 0.6);
-    border: 1px solid var(--border-glass);
-    color: white;
     width: 36px;
     height: 36px;
-    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    background: rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--border-glass);
+    color: white;
+    border-radius: 50%;
     backdrop-filter: blur(4px);
+    cursor: pointer;
     transition: transform 0.3s ease;
 }
 
-.footer-hidden .modal-footer {
-    display: none;
-}
-
+.footer-hidden .modal-footer { display: none; }
 .footer-hidden .btn-toggle-footer {
     bottom: 20px;
-    transform: rotate(180deg); /* Putar panah saat hidden */
+    transform: rotate(180deg);
 }
-
-
-/* Utilities */
-.hidden { display: none !important; }
-.spinner {
-    width: 30px; height: 30px; border: 3px solid rgba(255,255,255,0.2);
-    border-top-color: var(--primary); border-radius: 50%;
-    animation: spin 1s infinite linear; margin: 0 auto 10px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }

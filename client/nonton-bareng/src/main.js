@@ -1,4 +1,4 @@
-const API_BASE = 'http://192.168.100.106:8000'; 
+let API_BASE = localStorage.getItem('api_ip') || 'http://192.168.1.2:8000';
 
 // Elements
 const gridContainer = document.getElementById('video-grid');
@@ -16,8 +16,25 @@ const iconMaximize = document.getElementById('icon-maximize');
 const iconMinimize = document.getElementById('icon-minimize');
 
 let allVideos = [];
-let currentCategory = 'Semua';
+let currentCategory = 'All';
 let currentSearchQuery = '';
+
+function openSettings() {
+    document.getElementById('settings-modal').classList.add('active');
+    document.getElementById('ip-input').value = API_BASE;
+}
+
+function closeSettings() {
+    document.getElementById('settings-modal').classList.remove('active');
+}
+
+function saveSettings() {
+    const val = document.getElementById('ip-input').value;
+    if (val) {
+        localStorage.setItem('api_ip', val.trim());
+        window.location.reload();
+    }
+}
 
 function toTitleCase(str) {
     return str.replace(/\w\S*/g, function(txt) {
@@ -32,7 +49,7 @@ async function fetchVideos() {
 
     try {
         const response = await fetch(`${API_BASE}/api/videos`);
-        if (!response.ok) throw new Error("Gagal mengambil data");
+        if (!response.ok) throw new Error("Failed to fetch data");
         
         allVideos = await response.json();
         setupCategoryFilter(allVideos);
@@ -40,7 +57,10 @@ async function fetchVideos() {
 
     } catch (err) {
         console.error(err);
-        errorDiv.innerText = `Koneksi Gagal: ${err.message}`;
+        // errorDiv.innerText = `Koneksi Gagal: ${err.message}`;
+        // errorDiv.classList.remove('hidden');
+        const errorText = document.getElementById('error-text');
+        errorText.innerText = `${err.message}. Make sure the API server is on. ${API_BASE}`;
         errorDiv.classList.remove('hidden');
     } finally {
         loadingDiv.classList.add('hidden');
@@ -60,15 +80,20 @@ function filterByCategory(category) {
 
 function applyFilters() {
     const filtered = allVideos.filter(video => {
-        const matchCategory = currentCategory === 'Semua' || video.category === currentCategory;
+        const matchCategory = currentCategory === 'All' || video.category === currentCategory;
         const matchSearch = video.title.toLowerCase().includes(currentSearchQuery);
         return matchCategory && matchSearch;
     });
+
+    filtered.sort((a, b) => {
+        return a.title.localeCompare(b.title);
+    });
+
     renderGrid(filtered);
 }
 
 function setupCategoryFilter(videos) {
-    const uniqueCategories = ['Semua', ...new Set(videos.map(v => v.category))];
+    const uniqueCategories = ['All', ...new Set(videos.map(v => v.category))];
     
     categoryContainer.innerHTML = uniqueCategories.map(cat => {
         const isActive = cat === currentCategory ? 'active' : '';
@@ -86,7 +111,7 @@ function renderGrid(videos) {
     if (videos.length === 0) {
         gridContainer.innerHTML = `
             <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: #666;">
-                <p>Tidak ada video ditemukan.</p>
+                <p>Videos not found</p>
             </div>`;
         return;
     }
@@ -114,17 +139,6 @@ function renderGrid(videos) {
 }
 
 
-// function closeModal() {
-//     player.pause();
-//     player.currentTime = 0;
-//     player.src = ""; // Stop buffering
-//     player.load();   // Release resource
-//
-//     modal.classList.remove('active');
-//     setTimeout(() => {
-//     }, 300);
-// }
-
 async function playVideo(title, category, url) {
     modalTitle.innerText = title;
     modalCategory.innerText = category;
@@ -137,7 +151,7 @@ async function playVideo(title, category, url) {
     try {
         await player.play();
     } catch (err) {
-        console.error("Gagal memutar video:", err);
+        console.error("Failed to play video:", err);
     }
 }
 
@@ -202,6 +216,12 @@ function closeModal() {
 modal.addEventListener('click', (e) => {
     if (e.target === modal) {
         closeModal();
+    }
+});
+
+window.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.key === ',') { // Ctrl + , untuk buka setting
+        openSettings();
     }
 });
 

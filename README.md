@@ -1,5 +1,4 @@
 # Nonton Bareng
-
 Simple server for local streaming videos
 
 # Build
@@ -7,8 +6,16 @@ Simple server for local streaming videos
 cargo build --release
 ```
 
-# Configuration
-For Configuration can read more [Rocket.toml](https://rocket.rs/guide/v0.5/configuration/#rocket-toml)
+# Run
+```sh
+nobar
+```
+
+- default ip is 0.0.0.0(localhost) and port is 8000
+- for custom ip or port use --address <ip> --port <port>, use --help for more detail
+
+# Configuarion
+configuration file at **~/.config/nonton-bareng/Config.toml**
 
 # Endpoint
 ```
@@ -17,5 +24,6 @@ For Configuration can read more [Rocket.toml](https://rocket.rs/guide/v0.5/confi
 /stream/video/<category>/<file..> -> Stream video
 ```
 
-# Note:
-- for run as service use full path in Config.toml
+# Configuration Rocket.toml
+For Configuration can read more [Rocket.toml](https://rocket.rs/guide/v0.5/configuration/#rocket-toml)
+
