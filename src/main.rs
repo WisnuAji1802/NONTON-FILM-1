@@ -1,18 +1,40 @@
 #[macro_use] extern crate rocket;
 
 mod model;
+mod helper;
 mod video;
+mod audio;
 
 use clap::Parser;
 use std::fs;
-use model::{Video, AppConfig, Args};
-use video::{resolv_path, scan_videos};
+use model::{Video, Audio, AppConfig, Args};
+use video::scan_videos;
+use audio::scan_audios;
+use helper::resolv_path;
 use std::path::{Path, PathBuf};
 use rocket::fs::NamedFile;
 use rocket::serde::json::Json;
 use rocket::Config;
 
 use rocket_seek_stream::SeekStream;
+
+
+#[get("/music")]
+fn music_list(config: &rocket::State<AppConfig>) -> Json<Vec<Audio>> {
+    let music = scan_audios(config);
+    Json(music)
+}
+
+#[get("/audio/<category>/<file..>")]
+async fn stream_audio(category: &str, file: PathBuf, config: &rocket::State<AppConfig>) -> Option<SeekStream<'static>> {
+    let root = Path::new(&config.audio_path);
+    let audio_path = if category == "Uncategorized" {
+        root.join(file)
+    } else {
+        root.join(category).join(file)
+    };
+    SeekStream::from_path(audio_path).ok()
+}
 
 
 #[get("/videos")]
@@ -54,7 +76,8 @@ fn rocket() -> _ {
         fs::create_dir_all(&config_dir).expect("Failed to create config dir");
         
         let default_config = format!(
-            "video_path = \"{}/Videos/Film\"\nthumbnail_cache = \"{}/Videos/thumbnails\"",
+            "audio_path = \"{}/Music\"\nvideo_path = \"{}/Videos/Film\"\nthumbnail_cache = \"{}/Videos/thumbnails\"",
+            home_dir.display(),
             home_dir.display(),
             home_dir.display()
         );
@@ -73,6 +96,10 @@ fn rocket() -> _ {
     app_config.video_path = resolved_video.to_string_lossy().to_string();
 
     let rocket_config = Config {
+        cli_colors: false,
+        workers: args.workers,
+        keep_alive: 2,
+        max_blocking: 200,
         port: args.port,
         address: args.address.parse().expect("IP Address is not valid"),
         ..if cfg!(debug_assertions) {
@@ -90,6 +117,6 @@ fn rocket() -> _ {
     rocket::custom(rocket_config)
         .manage(app_config)
         .attach(cors)
-        .mount("/api", routes![video_list, thumbnail])
-        .mount("/stream", routes![stream_video])
+        .mount("/api", routes![music_list, video_list, thumbnail])
+        .mount("/stream", routes![stream_audio, stream_video])
 }

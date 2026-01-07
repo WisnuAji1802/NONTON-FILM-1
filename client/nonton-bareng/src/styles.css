@@ -109,34 +109,65 @@ main {
 .category-wrapper {
     position: relative;
     margin-bottom: 1.5rem;
+    max-width: 100%; 
+    overflow: hidden;
+}
+
+.category-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--bg-main));
+    pointer-events: none;
+    z-index: 5;
 }
 
 .category-scroll {
     display: flex;
-    gap: 8px;
+    gap: 10px; 
     overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
+    padding: 4px 16px;
+    scroll-behavior: smooth;
+    
+    flex-wrap: nowrap; 
+    white-space: nowrap;
+
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE/Edge */
 }
 
-.category-scroll::-webkit-scrollbar { display: none; }
+/* Hide Scrollbar Chrome/Safari */
+.category-scroll::-webkit-scrollbar {
+    display: none;
+}
 
 .chip {
-    padding: 6px 16px;
+    padding: 8px 18px; 
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-glass);
-    border-radius: 20px;
+    border-radius: 50px;
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 500;
-    white-space: nowrap;
     cursor: pointer;
+    transition: all 0.2s ease;
+    
+    flex-shrink: 0; 
+}
+
+.chip:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
 .chip.active {
     background: var(--primary);
     color: white;
     border-color: var(--primary);
+    box-shadow: 0 2px 8px rgba(234, 157, 52, 0.3); /* Efek glow sedikit */
 }
 
 /* Video */
@@ -287,6 +318,228 @@ main {
 }
 
 .btn-retry:active { transform: scale(0.95); }
+
+/* Mode Switcher */
+.mode-selector {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.mode-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 20px;
+    background: transparent;
+    border: 1px solid var(--border-glass);
+    border-radius: 50px;
+    color: var(--text-muted);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.mode-chip.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 12px rgba(234, 157, 52, 0.3);
+}
+
+/* Music List Layout */
+#music-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 100px; /* Space for sticky player */
+}
+
+.music-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.music-row:hover { background: rgba(255, 255, 255, 0.08); }
+.music-row.playing { 
+    border-color: var(--primary);
+    background: rgba(234, 157, 52, 0.1); 
+}
+
+.music-icon {
+    width: 40px;
+    height: 40px;
+    background: #2a2a2a;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    margin-right: 16px;
+}
+
+.music-info { flex: 1; }
+
+.music-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #eee;
+    margin-bottom: 4px;
+}
+
+.music-artist {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Sticky Player */
+.sticky-player {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 600px;
+    background: rgba(20, 20, 25, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 500;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    overflow: hidden;
+}
+
+.audio-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.audio-icon-wrapper {
+    width: 42px;
+    height: 42px;
+    background: linear-gradient(135deg, var(--primary), #e53e3e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+    animation: spin 3s infinite linear;
+    animation-play-state: paused;
+}
+
+.is-playing .audio-icon-wrapper { animation-play-state: running; }
+
+.audio-text {
+    display: flex;
+    flex-direction: column;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+#audio-title { margin: 0; font-size: 0.9rem; color: white; }
+#audio-artist { font-size: 0.75rem; color: #aaa; }
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.ctrl-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.ctrl-btn:hover { background: rgba(255,255,255,0.1); }
+.ctrl-btn.play-main {
+    background: white;
+    color: black;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Progress Bar at bottom of player */
+.progress-bar-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    cursor: pointer;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--primary);
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+/* Visualizer */
+.visualizer-container {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 30px;
+    min-width: 30px;
+    padding-bottom: 4px; 
+}
+
+.visualizer-container .bar {
+    width: 6px;
+    background: var(--primary); 
+    border-radius: 4px;
+    animation: bounce 1s infinite ease-in-out;
+    /* Default diam (tinggi rendah) */
+    height: 5px; 
+}
+
+.visualizer-container .bar:nth-child(1) { animation-duration: 0.8s; height: 10px; }
+.visualizer-container .bar:nth-child(2) { animation-duration: 1.1s; height: 20px; }
+.visualizer-container .bar:nth-child(3) { animation-duration: 0.7s; height: 15px; }
+.visualizer-container .bar:nth-child(4) { animation-duration: 0.9s; height: 12px; }
+
+@keyframes bounce {
+    0%, 100% { height: 5px; opacity: 0.5; }
+    50% { height: 100%; opacity: 1; }
+}
+
+.visualizer-container.paused .bar {
+    animation-play-state: paused;
+    height: 5px !important;
+    opacity: 0.5;
+    transition: height 0.3s;
+}
+
+.visualizer-container.playing .bar {
+    animation-play-state: running;
+}
+
 
 /* Utilities */
 .text-primary { color: var(--primary); }

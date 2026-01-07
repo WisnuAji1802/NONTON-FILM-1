@@ -1,20 +1,14 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "nonton-bareng",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "identifier": "zero.nestero.nonton-bareng",
   "build": {
     "frontendDist": "../src"
   },
   "app": {
     "withGlobalTauri": true,
-    "windows": [
-      {
-        "title": "nonton-bareng",
-        "width": 800,
-        "height": 600
-      }
-    ],
+    "windows": [],
     "security": {
       "csp": null
     }

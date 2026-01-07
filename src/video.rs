@@ -1,25 +1,8 @@
-use std::path::{Path, PathBuf};
-use std::{fs, env, process::Command};
-use std::collections::hash_map::DefaultHasher;
-use std::hash::{Hash, Hasher};
+use std::path::Path;
+use std::{fs, process::Command};
 
 use crate::model::{AppConfig, Video};
-
-pub fn resolv_path(path_str: &str) -> PathBuf {
-    if path_str.starts_with("~/") || path_str == "~" {
-        if let Ok(home) = env::var("HOME") {
-            let path_without_tilde = &path_str[2..];
-            return PathBuf::from(home).join(path_without_tilde);
-        }
-    }
-    PathBuf::from(path_str)
-}
-
-fn generate_id(val: &str) -> String {
-    let mut hasher = DefaultHasher::new();
-    val.hash(&mut hasher);
-    hasher.finish().to_string()
-}
+use crate::helper::{resolv_path, generate_id};
 
 fn ensure_thumbnail(video_path: &Path, cache_dir: &Path, video_id: &str) {
     let thumb_path = cache_dir.join(format!("{}.jpg", video_id));
@@ -66,6 +49,42 @@ fn is_video_file(path: &Path) -> bool {
 
 }
 
+// pub fn scan_videos(config: &AppConfig) -> Vec<Video> {
+//     let mut videos = Vec::new();
+//     let root_path = resolv_path(&config.video_path);
+//     let cache_path = resolv_path(&config.thumbnail_cache);
+//     
+//     if let Err(e) = fs::create_dir_all(&cache_path) {
+//         println!("Failed to create cache thumb dir: {}", e);
+//         return videos;
+//     }
+//     // let _ = fs::create_dir(&cache_path);
+//
+//     if let Ok(entires) = fs::read_dir(&root_path) {
+//         for entry in entires.flatten() {
+//             let path = entry.path();
+//
+//             let(category, file_path) = if path.is_dir() {
+//                 let cat_name = path.file_name().unwrap().to_string_lossy().to_string();
+//                 if let Ok(subs) = fs::read_dir(&path) {
+//                     for sub in subs.flatten() {
+//                         if is_video_file(&sub.path()) {
+//                             process_video(&sub.path(), &cat_name, &mut videos, &cache_path);
+//                         }
+//                     }
+//                 }
+//                 continue;
+//             } else {
+//                 ("Uncategorized".to_string(), path)
+//             };
+//
+//             if is_video_file(&file_path) {
+//                 process_video(&file_path, &category, &mut videos, &cache_path);
+//             }
+//         }
+//     }
+//     videos
+// }
 pub fn scan_videos(config: &AppConfig) -> Vec<Video> {
     let mut videos = Vec::new();
     let root_path = resolv_path(&config.video_path);
@@ -75,14 +94,14 @@ pub fn scan_videos(config: &AppConfig) -> Vec<Video> {
         println!("Failed to create cache thumb dir: {}", e);
         return videos;
     }
-    // let _ = fs::create_dir(&cache_path);
 
-    if let Ok(entires) = fs::read_dir(&root_path) {
-        for entry in entires.flatten() {
+    if let Ok(entries) = fs::read_dir(&root_path) {
+        for entry in entries.flatten() {
             let path = entry.path();
 
-            let(category, file_path) = if path.is_dir() {
+            if path.is_dir() {
                 let cat_name = path.file_name().unwrap().to_string_lossy().to_string();
+                
                 if let Ok(subs) = fs::read_dir(&path) {
                     for sub in subs.flatten() {
                         if is_video_file(&sub.path()) {
@@ -90,13 +109,10 @@ pub fn scan_videos(config: &AppConfig) -> Vec<Video> {
                         }
                     }
                 }
-                continue;
             } else {
-                ("Uncategorized".to_string(), path)
-            };
-
-            if is_video_file(&file_path) {
-                process_video(&file_path, &category, &mut videos, &cache_path);
+                if is_video_file(&path) {
+                    process_video(&path, "Uncategorized", &mut videos, &cache_path);
+                }
             }
         }
     }

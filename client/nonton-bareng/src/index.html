@@ -37,11 +37,6 @@
     </nav>
 
     <main>
-        <div class="category-wrapper">
-            <div id="category-list" class="category-scroll">
-                </div>
-        </div>
-
         <div id="loading" class="status-msg hidden">
             <div class="spinner"></div>
             <p>Load...</p>
@@ -62,8 +57,64 @@
             </div>
         </div>
 
-        <div id="video-grid">
+        <div class="mode-selector">
+            <button id="btn-mode-video" class="mode-chip active" onclick="switchMode('video')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="2" y1="7" x2="7" y2="7"/><line x1="2" y1="17" x2="7" y2="17"/><line x1="17" y1="17" x2="22" y2="17"/><line x1="17" y1="7" x2="22" y2="7"/></svg>
+                Video
+            </button>
+            <button id="btn-mode-music" class="mode-chip" onclick="switchMode('music')">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+                Music
+            </button>
+        </div>
+
+        <div class="category-wrapper">
+            <div id="category-list" class="category-scroll">
+                </div>
+        </div>
+
+      <div id="music-list" class="hidden">
+          </div>
+
+      <div id="sticky-audio-player" class="sticky-player hidden">
+          <div class="audio-info">
+              <div class="audio-icon-wrapper">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              </div>
+              <div id="music-visualizer" class="visualizer-container">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
             </div>
+              <div class="audio-text">
+                  <h4 id="audio-title">Select a song</h4>
+                  <span id="audio-artist">No Category</span>
+              </div>
+          </div>
+          
+          <div class="audio-controls">
+              <button onclick="prevTrack()" class="ctrl-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+                </button>
+                <button onclick="togglePlayMusic()" class="ctrl-btn play-main">
+                    <svg id="icon-play-music" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <svg id="icon-pause-music" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                </button>
+                <button onclick="nextTrack()" class="ctrl-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+                </button>
+            </div>
+
+            <audio id="global-audio"></audio>
+            
+            <div class="progress-bar-container" onclick="seekAudio(event)">
+                <div id="audio-progress" class="progress-fill"></div>
+            </div>
+        </div>
+
+        <div id="video-grid"></div>
+
     </main>
 
     <div id="video-modal" class="modal-overlay">
