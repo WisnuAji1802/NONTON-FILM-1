@@ -152,7 +152,6 @@ function applyFilters() {
 
 // Render
 async function renderVideoGrid(videos) {
-    const mobileStatus = await isMobile();
 
     if (videos.length === 0) {
         gridContainer.innerHTML = `
@@ -166,11 +165,11 @@ async function renderVideoGrid(videos) {
         const thumbUrl = `${API_BASE}${video.thumbnail_url}`; 
         const streamUrl = `${API_BASE}/stream/video/${video.category}/${video.filename}`;
         const displayTitle = toTitleCase(video.title);
-        const mpvButton = !mobileStatus ? `
+        const mpvButton = `
             <button class="btn-mpv" onclick="runMpv(event, '${streamUrl}')">
                 Play MPV
             </button>
-        ` : '';
+        `
 
         return `
         <div class="video-card" onclick="playVideo('${displayTitle}', '${video.category}', '${streamUrl}')">
@@ -454,15 +453,6 @@ function saveSettings() {
     }
 }
 window.saveSettings = saveSettings;
-
-async function isMobile() {
-    try {
-        const platform = await window.__TAURI__.device.getPlatform();
-        return platform === 'android' || platform === 'ios';
-    } catch (e) {
-        return false;
-    }
-}
 
 function toTitleCase(str) {
     return str.replace(/\w\S*/g, function(txt) {

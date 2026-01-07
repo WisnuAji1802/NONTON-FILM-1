@@ -640,6 +640,7 @@ main {
     }
 
     .is-fullscreen .modal-footer { display: none !important; }
+    .btn-mpv { display: none !important; }
 }
 
 .btn-mpv {
